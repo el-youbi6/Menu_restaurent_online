@@ -1,0 +1,9 @@
+﻿@extends('layouts.store')
+@section('title', 'Votre panier')
+@section('content')
+<section class="page-heading"><div class="shell"><p class="eyebrow">Votre commande</p><h1>Votre panier</h1><p>Vérifiez vos plats avant de passer commande.</p></div></section>
+<div class="shell section narrow">@foreach(['success', 'error'] as $type)@if(session($type))<p class="{{ $type === 'success' ? 'notice' : 'error' }}" role="status">{{ session($type) }}</p>@endif @endforeach
+@error('cart')<p class="error" role="alert">{{ $message }}</p>@enderror
+@forelse($rows as $row)<article class="cart-row"><img src="{{ $row['item']->image_url }}" alt="" width="96" height="80"><div><h2>{{ $row['item']->name }}</h2><p>{{ number_format((float)$row['item']->price, 2, ',', ' ') }} $ l’unité</p></div><div class="cart-row-actions"><form action="{{ route('cart.update', $row['item']) }}" method="post">@csrf @method('PATCH')<label for="quantity-{{ $row['item']->id }}">Quantité</label><input id="quantity-{{ $row['item']->id }}" name="quantity" type="number" min="1" max="20" value="{{ $row['quantity'] }}" required><button class="button button-small" type="submit">Mettre à jour</button></form><form action="{{ route('cart.remove', $row['item']) }}" method="post">@csrf @method('DELETE')<button class="text-button" type="submit" aria-label="Retirer {{ $row['item']->name }} du panier">Retirer</button></form></div></article>@empty<div class="empty-state"><h2>Votre panier est vide</h2><p>Découvrez notre carte pour trouver votre prochain repas.</p><a class="button" href="{{ route('menu.index') }}">Voir la carte</a></div>@endforelse
+@if($rows->isNotEmpty())<div class="cart-summary"><p>Total <strong>{{ number_format($rows->sum(fn($row) => (float)$row['item']->price * $row['quantity']), 2, ',', ' ') }} $</strong></p><a class="button" href="{{ route('checkout') }}">Passer commande</a></div><p><a href="{{ route('menu.index') }}">Continuer les achats</a></p>@endif</div>
+@endsection

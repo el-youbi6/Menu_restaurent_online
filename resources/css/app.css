@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import '../../public/store.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --color-rs-ink: #14221f;
+    --color-rs-green: #0b795c;
+    --color-rs-lime: #d8fa9c;
+    --radius-rs-card: 1.875rem;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
